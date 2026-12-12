@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>School views · Common Ground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">School views demo · all names and numbers are made-up sample data</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">common <span>/</span> ground <span class="small">for schools</span></a>
+  <nav class="main">
+    <a href="index.html">Overview</a>
+    <a href="learn.html">Student lesson</a>
+    <a href="#teacher" data-v="teacher">Teacher</a>
+    <a href="#parent" data-v="parent">Parent</a>
+    <a href="#principal" data-v="principal">Principal</a>
+    <a href="#chain" data-v="chain">Group of schools</a>
+  </nav>
+</div></header>
+
+<main class="wrap" style="padding:10px 20px 40px">
+  <div class="tabs" id="tabs">
+    <button data-v="teacher">🧑‍🏫 Teacher</button><button data-v="parent">👪 Parent</button><button data-v="principal">🏫 Principal</button><button data-v="chain">🌐 Group of schools</button>
+  </div>
+
+  <!-- TEACHER -->
+  <section id="v-teacher" hidden>
+    <h2 style="margin:.2em 0">Class 10-B · Mathematics</h2>
+    <p class="sub">Topic: Pair of Linear Equations in Two Variables · this week</p>
+    <div class="grid g4">
+      <div class="card"><div class="small">Students who started</div><div class="kpi">34 <small>/ 38</small></div></div>
+      <div class="card"><div class="small">Average understanding</div><div class="kpi">71% <small>+12 this week</small></div></div>
+      <div class="card"><div class="small">Need help</div><div class="kpi" style="color:var(--bad)">6 <small>students</small></div></div>
+      <div class="card"><div class="small">Average time per day</div><div class="kpi">14 <small>min</small></div></div>
+    </div>
+    <div class="grid g2" style="margin-top:18px">
+      <div class="card"><h3>Most common mistakes</h3><p class="small">Taken from wrong answers. Use them to plan tomorrow's class.</p><div id="mis"></div></div>
+      <div class="card"><h3>Understanding by lesson step</h3><div id="stagebars"></div>
+        <div class="btns" style="margin-top:14px"><button class="btn brand" id="assign">Set 5 revision questions for the class</button></div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Students</h3><p class="small">Sorted with the students who need help first. Click "Set" to give one student extra practice.</p><div class="tbl" id="students"></div></div>
+  </section>
+
+  <!-- PARENT -->
+  <section id="v-parent" hidden>
+    <h2 style="margin:.2em 0">Parent connect</h2>
+    <p class="sub">One short, positive note a week on WhatsApp or the app, in the language the family prefers. It is written from the child's real progress, and the teacher checks it before it is sent.</p>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="lang" id="plang" style="margin-bottom:12px"><button data-l="en" class="on">English</button><button data-l="hi">हिंदी</button><button data-l="mr">मराठी</button></div>
+        <div class="phone"><div class="small" style="text-align:center;margin-bottom:6px">Weekly note · Friday</div><div id="pmsg"></div></div>
+        <p class="small" style="text-align:center">The Hindi and Marathi text is a draft. A native speaker will check it before use.</p>
+      </div>
+      <div class="card"><h3>What parents get, and what they don't</h3>
+        <ul class="ticks">
+          <li>What the child learnt this week and one thing to practise at home.</li>
+          <li>A simple "on track / needs a little help" signal. There is no class rank.</li>
+          <li>Screen time per day, so families can keep it balanced.</li>
+          <li>Parents control consent and can ask for their child's data to be deleted.</li>
+        </ul>
+        <h3 style="margin-top:18px">Aarav's week (sample)</h3>
+        <div class="bar"><span>Lessons finished</span><div class="track"><i style="width:80%;background:var(--brand)"></i></div><b>4/5</b></div>
+        <div class="bar"><span>Practice correct</span><div class="track"><i style="width:72%;background:var(--ok)"></i></div><b>72%</b></div>
+        <div class="bar"><span>Time per day</span><div class="track"><i style="width:47%;background:var(--accent)"></i></div><b>14m</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPAL -->
+  <section id="v-principal" hidden>
+    <h2 style="margin:.2em 0">School overview · Badlapur</h2>
+    <p class="sub">Understanding by topic and section, so support reaches students before the unit test, not after it.</p>
+    <div class="grid g4">
+      <div class="card"><div class="small">Active students</div><div class="kpi">412 <small>Classes 8 to 10</small></div></div>
+      <div class="card"><div class="small">Teachers using it</div><div class="kpi">9 <small>/ 11</small></div></div>
+      <div class="card"><div class="small">Syllabus covered</div><div class="kpi">58% <small>plan: 55%</small></div></div>
+      <div class="card"><div class="small">Topics to look at</div><div class="kpi" style="color:var(--warn)">3</div></div>
+    </div>
+    <div class="card" style="margin-top:18px"><h3>Class 10 Mathematics: understanding by topic and section</h3>
+      <p class="small">Green: understood · Amber: partly understood · Red: plan a revision lesson</p>
+      <div class="tbl"><table class="t heat" id="heat"></table></div></div>
+  </section>
+
+  <!-- CHAIN -->
+  <section id="v-chain" hidden>
+    <h2 style="margin:.2em 0">Group of schools</h2>
+    <p class="sub">One content library, one set of quality checks and one group dashboard. Each branch keeps its own student data and its own teachers. Adding a branch takes a setup checklist, not a new build.</p>
+    <div class="grid g3" id="branches"></div>
+    <div class="btns"><button class="btn brand" id="addBranch">+ Add a branch (simulation)</button></div>
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card"><h3>Shared across all branches</h3><ul class="ticks">
+        <li>Lesson library with version control. A correction reaches every branch at once.</li>
+        <li>The same review rules: a subject expert approves the content before students see it.</li>
+        <li>Group reports: compare topics across branches, not individual children.</li>
+      </ul></div>
+      <div class="card"><h3>Kept separate for each branch</h3><ul class="ticks">
+        <li>Student, parent and teacher accounts, and consent records.</li>
+        <li>Timetable, sections and pace of teaching.</li>
+        <li>Branch admin roles. The group office sees totals and trends only.</li>
+      </ul></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap">common / ground for schools · demo · sample data only. No real student data is collected.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="school.js"></script>
+</body>
+</html>
