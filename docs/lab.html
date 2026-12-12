@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Virtual chemistry lab | Common Ground</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="lab">
+<div class="demo-bar">Virtual lab demo. Some of these reactions are dangerous in real life: only do them with a teacher in a school lab.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">common <b>/</b> ground <span class="small">for schools</span></a>
+  <nav class="main">
+    <a href="home.html">Student home</a>
+    <a href="learn.html">Maths</a>
+    <a href="lab.html" class="on">Science lab</a>
+    <a href="history.html">History</a>
+    <a href="school.html#teacher">Staff view</a>
+    <a href="index.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="kid-head lab-head">
+    <div>
+      <div class="crumbs">Science, Class 10: Chemical reactions and equations</div>
+      <h1>Chemistry lab bench</h1>
+    </div>
+    <div class="modes" role="tablist">
+      <button id="mGuided" class="on" role="tab">Guided experiments</button>
+      <button id="mExplore" role="tab">Free explore</button>
+    </div>
+  </div>
+
+  <div class="bench">
+    <section class="shelf" aria-label="Periodic table and chemicals">
+      <div class="pt-col">
+      <h3>Pick from the periodic table</h3>
+      <p class="small">Tap an element to read about it. Drag it into the beaker, or tap <b>Add to beaker</b>.</p>
+      <div class="ptable" id="ptable"></div>
+      <div class="legend" id="legend"></div>
+      </div>
+      <div class="side-col">
+      <h3>Solutions shelf</h3>
+      <div class="bottles" id="bottles"></div>
+      <div class="info" id="info"><p class="small">No element picked yet. Try sodium (Na), the soft metal kept in oil.</p></div>
+      </div>
+    </section>
+
+    <div class="rightcol">
+    <section class="center">
+      <div class="beaker-wrap" id="drop">
+        <svg viewBox="0 0 260 280" class="beaker" id="beaker" aria-label="Beaker">
+          <defs><clipPath id="bclip"><path d="M44 40 L44 238 Q44 258 64 258 L196 258 Q216 258 216 238 L216 40 Z"/></clipPath></defs>
+          <g clip-path="url(#bclip)">
+            <rect id="liquid" x="40" y="258" width="180" height="0" fill="#bfe3ff"/>
+            <g id="fx"></g>
+          </g>
+          <path d="M34 34 L44 40 L44 238 Q44 258 64 258 L196 258 Q216 258 216 238 L216 40 L226 34" fill="none" stroke="#1c2a55" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g stroke="#1c2a55" stroke-width="2" opacity=".35"><line x1="200" y1="100" x2="216" y2="100"/><line x1="206" y1="140" x2="216" y2="140"/><line x1="200" y1="180" x2="216" y2="180"/><line x1="206" y1="220" x2="216" y2="220"/></g>
+          <g id="flame" opacity="0"><ellipse cx="130" cy="275" rx="20" ry="10" fill="#ff9a1f"/></g>
+        </svg>
+        <div class="contents" id="contents"><span class="small">Empty beaker. Drop up to two substances here.</span></div>
+      </div>
+      <div class="tools">
+        <button class="tool" data-a="heat">🔥 Heat</button>
+        <button class="tool" data-a="stir">🥄 Stir</button>
+        <button class="tool" data-a="wait">⏳ Wait 15 min</button>
+        <button class="tool" data-a="splint">🕯️ Burning splint</button>
+        <button class="tool clear" data-a="clear">🧽 Wash beaker</button>
+      </div>
+      <div class="observe" id="observe" role="status" aria-live="polite"></div>
+    </section>
+
+    <aside class="side">
+      <div id="guide"></div>
+      <div id="book"></div>
+    </aside>
+    </div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">Demo simulation built for learning. The reactions follow the CBSE Class 10 Science chapters on chemical reactions and on metals and non-metals. A subject expert has not reviewed it yet.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="lab.js"></script>
+</body>
+</html>

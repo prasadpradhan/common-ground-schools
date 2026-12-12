@@ -3,32 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>School views · Common Ground</title>
+<title>Staff view | Common Ground</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<div class="demo-bar">School views demo · all names and numbers are made-up sample data</div>
+<body class="staff">
+<div class="demo-bar">Staff view demo. All names and numbers are made-up sample data.</div>
 <header class="top"><div class="wrap">
-  <a class="logo" href="index.html">common <span>/</span> ground <span class="small">for schools</span></a>
+  <a class="logo" href="index.html">common <b>/</b> ground <span class="small">for schools</span></a>
   <nav class="main">
-    <a href="index.html">Overview</a>
-    <a href="learn.html">Student lesson</a>
-    <a href="#teacher" data-v="teacher">Teacher</a>
-    <a href="#parent" data-v="parent">Parent</a>
-    <a href="#principal" data-v="principal">Principal</a>
-    <a href="#chain" data-v="chain">Group of schools</a>
+    <a href="home.html">Student home</a>
+    <a href="learn.html">Maths</a>
+    <a href="lab.html">Science lab</a>
+    <a href="history.html">History</a>
+    <a href="school.html#teacher" class="on">Staff view</a>
+    <a href="index.html">About</a>
   </nav>
 </div></header>
-
-<main class="wrap" style="padding:10px 20px 40px">
+<div class="board"><div class="wrap">
+  <h2 style="margin:0">Badlapur school, staff view</h2>
+  <p class="sub">The same data, shown for each person's job. Teachers act on it, parents read it, the principal and group office watch trends.</p>
   <div class="tabs" id="tabs">
-    <button data-v="teacher">🧑‍🏫 Teacher</button><button data-v="parent">👪 Parent</button><button data-v="principal">🏫 Principal</button><button data-v="chain">🌐 Group of schools</button>
+    <button data-v="teacher">Teacher</button><button data-v="parent">Parent</button><button data-v="principal">Principal</button><button data-v="chain">Group of schools</button>
   </div>
+</div></div>
+
+<main class="wrap" style="padding:22px 20px 40px">
 
   <!-- TEACHER -->
   <section id="v-teacher" hidden>
-    <h2 style="margin:.2em 0">Class 10-B · Mathematics</h2>
-    <p class="sub">Topic: Pair of Linear Equations in Two Variables · this week</p>
+    <h2 style="margin:.2em 0">Class 10-B Mathematics</h2>
+    <p class="sub">This week: Pair of Linear Equations in Two Variables</p>
     <div class="grid g4">
       <div class="card"><div class="small">Students who started</div><div class="kpi">34 <small>/ 38</small></div></div>
       <div class="card"><div class="small">Average understanding</div><div class="kpi">71% <small>+12 this week</small></div></div>
@@ -50,7 +54,7 @@
     <div class="grid g2" style="align-items:start">
       <div>
         <div class="lang" id="plang" style="margin-bottom:12px"><button data-l="en" class="on">English</button><button data-l="hi">हिंदी</button><button data-l="mr">मराठी</button></div>
-        <div class="phone"><div class="small" style="text-align:center;margin-bottom:6px">Weekly note · Friday</div><div id="pmsg"></div></div>
+        <div class="phone"><div class="small" style="text-align:center;margin-bottom:6px">Friday weekly note</div><div id="pmsg"></div></div>
         <p class="small" style="text-align:center">The Hindi and Marathi text is a draft. A native speaker will check it before use.</p>
       </div>
       <div class="card"><h3>What parents get, and what they don't</h3>
@@ -70,7 +74,7 @@
 
   <!-- PRINCIPAL -->
   <section id="v-principal" hidden>
-    <h2 style="margin:.2em 0">School overview · Badlapur</h2>
+    <h2 style="margin:.2em 0">School overview</h2>
     <p class="sub">Understanding by topic and section, so support reaches students before the unit test, not after it.</p>
     <div class="grid g4">
       <div class="card"><div class="small">Active students</div><div class="kpi">412 <small>Classes 8 to 10</small></div></div>
@@ -78,8 +82,13 @@
       <div class="card"><div class="small">Syllabus covered</div><div class="kpi">58% <small>plan: 55%</small></div></div>
       <div class="card"><div class="small">Topics to look at</div><div class="kpi" style="color:var(--warn)">3</div></div>
     </div>
+    <div class="card" style="margin-top:18px"><h3>Hands-on activities this week, Class 10</h3>
+      <div class="bar"><span>Maths lessons</span><div class="track"><i style="width:82%;background:var(--blue)"></i></div><b>82%</b></div>
+      <div class="bar"><span>Science lab experiments</span><div class="track"><i style="width:74%;background:var(--mint)"></i></div><b>74%</b></div>
+      <div class="bar"><span>History missions</span><div class="track"><i style="width:69%;background:#c9851f"></i></div><b>69%</b></div>
+      <p class="small">Share of students who finished at least one activity in each subject.</p></div>
     <div class="card" style="margin-top:18px"><h3>Class 10 Mathematics: understanding by topic and section</h3>
-      <p class="small">Green: understood · Amber: partly understood · Red: plan a revision lesson</p>
+      <p class="small">Green means understood, amber partly understood, and red means plan a revision lesson.</p>
       <div class="tbl"><table class="t heat" id="heat"></table></div></div>
   </section>
 
@@ -104,7 +113,7 @@
   </section>
 </main>
 
-<footer class="foot"><div class="wrap">common / ground for schools · demo · sample data only. No real student data is collected.</div></footer>
+<footer class="foot"><div class="wrap">Common Ground for Schools demo with sample data only. No real student data is collected.</div></footer>
 <div class="toast" id="toast"></div>
 <script src="school.js"></script>
 </body>

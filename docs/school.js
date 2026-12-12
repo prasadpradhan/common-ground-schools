@@ -6,7 +6,7 @@
   function show() {
     var v = location.hash.replace('#', ''); if (VIEWS.indexOf(v) < 0) v = 'teacher';
     VIEWS.forEach(function (x) { $('v-' + x).hidden = x !== v; });
-    document.querySelectorAll('[data-v]').forEach(function (b) { b.classList.toggle(b.tagName === 'A' ? 'on' : 'on', b.dataset.v === v); });
+    document.querySelectorAll('[data-v]').forEach(function (b) { if (b.tagName === 'BUTTON') b.classList.toggle('on', b.dataset.v === v); });
   }
   $('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) location.hash = b.dataset.v; };
   window.addEventListener('hashchange', show);
@@ -48,11 +48,11 @@
 
   /* ---------- parent ---------- */
   var MSG = {
-    en: '<b>Aarav · Class 10-B · Maths</b>This week Aarav learnt how two equations can share one answer. He solved 13 of 18 practice questions correctly. 👏<br><br><b>Try at home (5 min)</b>Ask him: "2 samosas and 1 juice cost ₹70, and 1 samosa and 2 juices cost ₹50. What does each cost?"<br><br><b>Status</b>On track 🟢 · about 14 minutes a day',
-    hi: '<b>आरव · कक्षा 10-B · गणित</b>इस सप्ताह आरव ने सीखा कि दो समीकरणों का एक ही हल कैसे हो सकता है। उसने 18 में से 13 अभ्यास प्रश्न सही हल किए। 👏<br><br><b>घर पर करें (5 मिनट)</b>उससे पूछें: "2 समोसे और 1 जूस ₹70 के, और 1 समोसा और 2 जूस ₹50 के। हर एक का दाम क्या है?"<br><br><b>स्थिति</b>सही दिशा में 🟢 · रोज़ लगभग 14 मिनट',
-    mr: '<b>आरव · इयत्ता 10-B · गणित</b>या आठवड्यात आरव दोन समीकरणांचे एकच उत्तर कसे असू शकते हे शिकला. त्याने 18 पैकी 13 सरावाचे प्रश्न बरोबर सोडवले. 👏<br><br><b>घरी करून पाहा (5 मिनिटे)</b>त्याला विचारा: "2 सामोसे आणि 1 ज्यूस ₹70 ला, आणि 1 सामोसा आणि 2 ज्यूस ₹50 ला. प्रत्येकाची किंमत किती?"<br><br><b>स्थिती</b>योग्य मार्गावर 🟢 · दररोज सुमारे 14 मिनिटे'
+    en: '<b>Aarav, Class 10-B, Maths</b>This week Aarav learnt how two equations can share one answer. He solved 13 of 18 practice questions correctly. 👏<br><br><b>Try at home (5 min)</b>Ask him: "2 samosas and 1 juice cost ₹70, and 1 samosa and 2 juices cost ₹50. What does each cost?"<br><br><b>Status</b>On track 🟢, about 14 minutes a day',
+    hi: '<b>आरव, कक्षा 10-B, गणित</b>इस सप्ताह आरव ने सीखा कि दो समीकरणों का एक ही हल कैसे हो सकता है। उसने 18 में से 13 अभ्यास प्रश्न सही हल किए। 👏<br><br><b>घर पर करें (5 मिनट)</b>उससे पूछें: "2 समोसे और 1 जूस ₹70 के, और 1 समोसा और 2 जूस ₹50 के। हर एक का दाम क्या है?"<br><br><b>स्थिति</b>सही दिशा में 🟢, रोज़ लगभग 14 मिनट',
+    mr: '<b>आरव, इयत्ता 10-B, गणित</b>या आठवड्यात आरव दोन समीकरणांचे एकच उत्तर कसे असू शकते हे शिकला. त्याने 18 पैकी 13 सरावाचे प्रश्न बरोबर सोडवले. 👏<br><br><b>घरी करून पाहा (5 मिनिटे)</b>त्याला विचारा: "2 सामोसे आणि 1 ज्यूस ₹70 ला, आणि 1 सामोसा आणि 2 ज्यूस ₹50 ला. प्रत्येकाची किंमत किती?"<br><br><b>स्थिती</b>योग्य मार्गावर 🟢, दररोज सुमारे 14 मिनिटे'
   };
-  function pm(l) { $('pmsg').innerHTML = '<div class="msg">' + MSG[l] + '</div><div class="msg small">Reply 1 for the solution · Reply 2 to talk to the teacher</div>'; }
+  function pm(l) { $('pmsg').innerHTML = '<div class="msg">' + MSG[l] + '</div><div class="msg small">Reply 1 for the solution, or 2 to talk to the teacher</div>'; }
   $('plang').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); }); pm(b.dataset.l); };
   pm('en');
 
@@ -74,7 +74,7 @@
   function drawBr() {
     $('branches').innerHTML = BR.map(function (b) {
       return '<div class="card"><span class="tag ' + (b.s === 'live' ? 'live' : 'next') + '">' + b.tag + '</span><h3>' + b.n + '</h3>' +
-        (b.s === 'live' ? '<p>' + b.st + ' active students · ' + b.u + '% average understanding</p><p class="small">Library edition 0.6 · 9 teachers</p>'
+        (b.s === 'live' ? '<p>' + b.st + ' active students, ' + b.u + '% average understanding</p><p class="small">Library edition 0.6, 9 teachers</p>'
           : '<p class="small">Setup checklist:</p><ul class="ticks" style="margin:4px 0"><li>Branch admin account</li><li>Sections and timetable imported</li><li style="opacity:.55">Teacher onboarding (1 session)</li><li style="opacity:.55">Parent consent notes sent</li></ul>') + '</div>';
     }).join('');
   }

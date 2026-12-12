@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk the Dandi March | Common Ground</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="history.css">
+</head>
+<body class="his">
+<div class="demo-bar">History demo. Draft content based on the CBSE Class 10 chapter "Nationalism in India". A subject expert has not reviewed it yet.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">common <b>/</b> ground <span class="small">for schools</span></a>
+  <nav class="main">
+    <a href="home.html">Student home</a>
+    <a href="learn.html">Maths</a>
+    <a href="lab.html">Science lab</a>
+    <a href="history.html" class="on">History</a>
+    <a href="school.html#teacher">Staff view</a>
+    <a href="index.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="kid-head his-head">
+    <div>
+      <div class="crumbs">History, Class 10: Nationalism in India</div>
+      <h1>Walk the Dandi March</h1>
+      <p class="lead">March 1930. You are one of the marchers. Walk 240 miles to the sea with Gandhiji, decide what you would do at each stop, and find out why a handful of salt shook an empire.</p>
+    </div>
+    <div class="modes" role="tablist" aria-label="Where are you learning">
+      <button id="mHome" class="on">At home</button>
+      <button id="mClass">In class</button>
+    </div>
+  </div>
+
+  <div class="journey">
+    <section class="mapcard">
+      <svg viewBox="0 0 420 520" id="map" role="img" aria-label="Route of the Dandi March from Sabarmati to Dandi"></svg>
+      <p class="small" style="margin:6px 0 0">A sketch of the route in Gujarat, not to scale.</p>
+    </section>
+    <section class="story" id="story" aria-live="polite"></section>
+  </div>
+
+  <section class="panel" id="timeline">
+    <h2>Put the freedom struggle in order</h2>
+    <p>Tap the events in the order they happened, earliest first. Tap a placed event to take it back.</p>
+    <div class="pool" id="pool"></div>
+    <ol class="slots" id="slots"></ol>
+    <div class="btns"><button class="btn brand" id="checkOrder">Check my order</button><button class="btn outline" id="resetOrder">Start again</button></div>
+    <div id="orderOut"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Same day, three people</h2>
+    <p>History happens to real people. Read how 6 April 1930 might have felt to each of them, then write one line about whose side you understand better, and why.</p>
+    <div class="grid g3 people">
+      <div class="person"><div class="face">🧂</div><h3>A salt maker on the coast</h3><p>Salt comes from the sea outside my door, yet the law says I cannot make it, and I pay tax on every bag. Today the whole country is looking at people like me.</p></div>
+      <div class="person"><div class="face">🎓</div><h3>A student in Bombay</h3><p>I read about the march in the newspaper every morning. Some of my friends want to leave college and join the movement. My parents are worried.</p></div>
+      <div class="person"><div class="face">📜</div><h3>A British official</h3><p>At first we thought a march about salt was a joke. Now crowds are breaking the law everywhere. Do we arrest thousands of peaceful people?</p></div>
+    </div>
+    <textarea id="opinion" rows="3" placeholder="I understand ... better, because ..." aria-label="Your opinion"></textarea>
+    <div class="btns"><button class="btn primary" id="saveOp">Save to my notebook</button></div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">Demo for schools. Facts follow the NCERT Class 10 history textbook. A subject expert has not reviewed this page yet.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="history.js"></script>
+</body>
+</html>

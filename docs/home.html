@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My learning | Common Ground</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="graph">
+<div class="demo-bar">Student home demo. Your stickers are saved only on this device.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">common <b>/</b> ground <span class="small">for schools</span></a>
+  <nav class="main">
+    <a href="home.html" class="on">Student home</a>
+    <a href="learn.html">Maths</a>
+    <a href="lab.html">Science lab</a>
+    <a href="history.html">History</a>
+    <a href="school.html#teacher">Staff view</a>
+    <a href="index.html">About</a>
+  </nav>
+</div></header>
+<main class="wrap" style="padding:30px 20px 50px">
+  <h1 id="hello">Good afternoon, Aarav</h1>
+  <p class="lead" style="font-size:1.15rem;color:var(--ink-2)">Pick up where you like. Each activity takes 10 to 15 minutes. Finish one and you earn a sticker.</p>
+  <div class="stickers" id="stickers" style="margin:14px 0 30px"></div>
+
+  <div class="subjects">
+    <a class="subject" href="learn.html" style="background-image:linear-gradient(#e1e8fa 1px,transparent 1px),linear-gradient(90deg,#e1e8fa 1px,transparent 1px);background-size:18px 18px">
+      <span class="big">📈</span><h2>Maths</h2><p>Move two lines on a graph and find where they meet. Pair of Linear Equations.</p><span class="meta">6 short steps</span></a>
+    <a class="subject" href="lab.html" style="background:#e9f7f0">
+      <span class="big">⚗️</span><h2>Science lab</h2><p>Pick elements from the periodic table, mix them in a beaker and see what forms.</p><span class="meta">4 guided experiments and 19 reactions to discover</span></a>
+    <a class="subject" href="history.html" style="background:#fbf1d9">
+      <span class="big">🧂</span><h2>History</h2><p>Walk the Dandi March with Gandhiji, decide what you would do, then order the freedom struggle.</p><span class="meta">5 stops and a timeline game</span></a>
+  </div>
+
+  <div class="card" style="margin-top:30px;max-width:760px">
+    <h3>Your teacher set this week</h3>
+    <p>Solve 5 revision questions on elimination by Monday. <a href="learn.html">Open Maths</a></p>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">Demo with sample data. No account is needed and nothing you do leaves this device.</div></footer>
+<script>
+(function () {
+  var h = new Date().getHours();
+  document.getElementById('hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Aarav';
+  var all = [['lab-0', '🧂', 'Table salt'], ['lab-1', '✨', 'Magnesium ribbon'], ['lab-2', '🔩', 'Iron nail'], ['lab-3', '💥', 'Pop test'], ['history-dandi', '🚶', 'Dandi March'], ['history-timeline', '📜', 'Timeline'], ['maths-lesson', '📐', 'Linear equations']];
+  var got = {}; try { got = JSON.parse(localStorage.getItem('cg-stickers') || '{}'); var l = JSON.parse(localStorage.getItem('cg-demo-lesson') || '{}'); if (l.done && Object.keys(l.done).length >= 6) got['maths-lesson'] = 1; } catch (e) {}
+  var n = all.filter(function (s) { return got[s[0]]; }).length;
+  document.getElementById('stickers').innerHTML = '<span style="margin-right:6px">My stickers: ' + n + ' of ' + all.length + '</span>' + all.map(function (s) { return '<span class="sticker' + (got[s[0]] ? '' : ' off') + '" title="' + s[2] + (got[s[0]] ? '' : ' (not earned yet)') + '">' + s[1] + '</span>'; }).join('');
+})();
+</script>
+</body>
+</html>

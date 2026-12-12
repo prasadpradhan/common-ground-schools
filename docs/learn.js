@@ -7,11 +7,11 @@
 
   var L = {
     en: { understand: 'Understand', visualise: 'Visualise', solve: 'Solve', practise: 'Practise', revise: 'Revise', apply: 'Apply',
-          next: 'Next →', prev: '← Previous', check: 'Check', hint: 'Hint', progress: 'Progress' },
+          next: 'Next', prev: 'Previous', check: 'Check', hint: 'Hint', progress: 'Progress' },
     hi: { understand: 'समझें', visualise: 'चित्र में देखें', solve: 'हल करें', practise: 'अभ्यास करें', revise: 'दोहराएँ', apply: 'उपयोग करें',
-          next: 'आगे →', prev: '← पीछे', check: 'जाँचें', hint: 'संकेत', progress: 'प्रगति' },
+          next: 'आगे', prev: 'पीछे', check: 'जाँचें', hint: 'संकेत', progress: 'प्रगति' },
     mr: { understand: 'समजून घ्या', visualise: 'आकृतीत पाहा', solve: 'सोडवा', practise: 'सराव करा', revise: 'उजळणी', apply: 'वापरा',
-          next: 'पुढे →', prev: '← मागे', check: 'तपासा', hint: 'सूचना', progress: 'प्रगती' }
+          next: 'पुढे', prev: 'मागे', check: 'तपासा', hint: 'सूचना', progress: 'प्रगती' }
   };
   var STAGES = ['understand', 'visualise', 'solve', 'practise', 'revise', 'apply'];
   var state = { stage: 0, depth: 'school', track: 'standard', lang: 'en', done: {}, answers: {} };
@@ -20,7 +20,7 @@
   function t(k) { return (L[state.lang] || L.en)[k] || L.en[k]; }
   function toast(msg) { var el = $('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('show'); }, 2200); }
 
-  $('objectives').textContent = 'You will learn to: ' + T.chapter.objectives.join(' · ');
+  $('objectives').textContent = 'You will learn to: ' + T.chapter.objectives.map(function (o) { return o.charAt(0).toLowerCase() + o.slice(1); }).join('; ') + '.';
 
   /* ---------- stage nav ---------- */
   function renderNav() {
@@ -36,6 +36,7 @@
   $('stages').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.dataset.i); });
   $('prev').onclick = function () { go(state.stage - 1); };
   $('next').onclick = function () { state.done[STAGES[state.stage]] = true; save(); go(state.stage + 1); };
+  $('stage').addEventListener('click', function () { if (state.stage === STAGES.length - 1 && !state.done.apply && state.answers['apply-1'] === 'ok') { state.done.apply = true; save(); renderNav(); toast('Sticker earned: Pair of Linear Equations.'); } });
   $('depth').onchange = function () { state.depth = this.value; render(); };
   $('track').onchange = function () { state.track = this.value; render(); };
   $('lang').addEventListener('click', function (e) {
@@ -61,11 +62,11 @@
   /* ---------- Understand ---------- */
   function understand() {
     var d = T.chapter.depths[state.depth];
-    var html = '<div class="panel"><div class="eyebrow" style="color:var(--brand)">' + esc(d.label) + ' · ' + esc(d.descriptor) + '</div>' +
+    var html = '<div class="panel"><div class="eyebrow" >' + esc(d.label) + ': ' + esc(d.descriptor) + '</div>' +
       '<h2>Two rules, one answer</h2><p>' + esc(d.intro) + '</p>' +
       '<div class="callout real"><b>Real life:</b> In a shop, 2 notebooks and 1 pen cost ₹70, and 1 notebook and 2 pens cost ₹50. One rule alone cannot tell you both prices. Together they give exactly one answer: a notebook costs ₹30 and a pen costs ₹10.</div></div>';
     d.steps.forEach(function (st) {
-      html += '<div class="panel"><div class="eyebrow" style="color:var(--brand)">' + esc(st.eyebrow || '') + '</div><h2>' + esc(st.title) + '</h2>' +
+      html += '<div class="panel"><div class="eyebrow" >' + esc(st.eyebrow || '') + '</div><h2>' + esc(st.title) + '</h2>' +
         '<p><b>' + esc(st.lead) + '</b></p><p>' + esc(st.explain) + '</p>' +
         (st.real ? '<div class="callout real"><b>Real life:</b> ' + esc(st.real) + '</div>' : '') +
         (st.why ? '<details><summary style="cursor:pointer;font-weight:700;color:var(--ok)">Why does this work?</summary><div class="callout why">' + esc(st.why) + '</div></details>' : '') +
@@ -167,7 +168,7 @@
   function drawMethod() {
     var m = T.methods[curMethod];
     [].forEach.call($('mtabs').children, function (b, i) { b.classList.toggle('on', i === curMethod); });
-    var steps = m.example.steps, h = '<p class="small">' + esc(m.subtitle) + ' · Example: <span class="eq" style="font-size:1rem">' + esc(m.example.equations.join(',   ')) + '</span></p>';
+    var steps = m.example.steps, h = '<p class="small">' + esc(m.subtitle) + '. Example: <span class="eq" style="font-size:1rem">' + esc(m.example.equations.join(',   ')) + '</span></p>';
     for (var i = 0; i <= curStep && i < steps.length; i++) {
       var s = steps[i];
       h += '<div class="stepcard"><b>' + (i + 1) + '. ' + esc(s.heading) + '</b><div class="eq">' + esc(s.equation) + '</div><div class="small">' + esc(s.why) + '</div></div>';
@@ -241,7 +242,7 @@
   ];
   function revise() {
     return '<div class="panel"><h2>Revise from memory</h2><p>Answer each question in your head first, then tap the card to check. Recalling without looking helps you remember longer.</p><div class="grid g2" id="cards">' +
-      CARDS.map(function (c, i) { return '<div class="card" data-c="' + i + '" style="cursor:pointer;min-height:120px"><div class="eyebrow" style="color:var(--brand)">Card ' + (i + 1) + ' · tap to flip</div><h3>' + esc(c[0]) + '</h3><p class="ans" hidden>' + esc(c[1]) + '</p></div>'; }).join('') + '</div></div>';
+      CARDS.map(function (c, i) { return '<div class="card" data-c="' + i + '" style="cursor:pointer;min-height:120px"><div class="eyebrow" >Card ' + (i + 1) + ': tap to flip</div><h3>' + esc(c[0]) + '</h3><p class="ans" hidden>' + esc(c[1]) + '</p></div>'; }).join('') + '</div></div>';
   }
   function initRevise() {
     $('cards').onclick = function (e) { var c = e.target.closest('.card'); if (!c) return; var a = c.querySelector('.ans'); a.hidden = !a.hidden; c.style.background = a.hidden ? '' : '#f4fbf7'; };
