@@ -34,6 +34,83 @@
     CuSO4: { name: 'Copper sulphate solution', f: 'CuSO₄', col: '#4f8df0', fact: 'A blue solution. A more reactive metal can push the copper out of it.' },
     HCl: { name: 'Dilute hydrochloric acid', f: 'HCl', col: '#e9f7e4', fact: 'A dilute acid. Many metals react with it and give off hydrogen gas.' }
   };
+
+  /* how each element is really found at room temperature: [formula, picture, form, colour name, colour, made of] */
+  var ELX = {
+    H: ['H₂', 'gas2', 'A colourless, odourless gas. The lightest substance of all.', 'Colourless', '#dfe7f7', 'Pairs of atoms joined as H₂ molecules'],
+    He: ['He', 'gas1', 'A colourless gas that does not burn.', 'Colourless', '#ece4ff', 'Single atoms that stay alone'],
+    C: ['C', 'lumps', 'Black lumps of charcoal or soft grey graphite. Diamond is also pure carbon.', 'Black', '#2f3136', 'A giant network of carbon atoms'],
+    N: ['N₂', 'gas2', 'A colourless, odourless gas. Most of the air around you.', 'Colourless', '#dfe7f7', 'Pairs of atoms joined as N₂ molecules'],
+    O: ['O₂', 'gas2', 'A colourless, odourless gas. It turns pale blue when cooled into a liquid.', 'Colourless', '#dfe7f7', 'Pairs of atoms joined as O₂ molecules'],
+    Ne: ['Ne', 'gas1', 'A colourless gas. It glows red-orange when electricity passes through it.', 'Colourless', '#ffe0cf', 'Single atoms that stay alone'],
+    Na: ['Na', 'oil', 'A soft, shiny metal that dulls in air. Kept under kerosene.', 'Silvery white', '#d6dbe2', 'A metal: a lattice of Na atoms'],
+    Mg: ['Mg', 'ribbon', 'A silvery-white metal, sold as ribbon or powder.', 'Silvery white', '#cdd3da', 'A metal: a lattice of Mg atoms'],
+    Al: ['Al', 'foil', 'A light, silvery metal: foil, sheets or powder.', 'Silvery', '#cbd1d9', 'A metal: a lattice of Al atoms'],
+    S: ['S₈', 'powder', 'Brittle yellow crystals or a yellow powder.', 'Yellow', '#f3cf2f', 'Rings of 8 sulphur atoms'],
+    Cl: ['Cl₂', 'gas2', 'A greenish-yellow gas with a sharp, choking smell. Poisonous.', 'Greenish yellow', '#cde259', 'Pairs of atoms joined as Cl₂ molecules'],
+    Ar: ['Ar', 'gas1', 'A colourless gas.', 'Colourless', '#ece4ff', 'Single atoms that stay alone'],
+    K: ['K', 'oil', 'A very soft, shiny metal, softer than sodium. Kept under kerosene.', 'Silvery white', '#dcdcea', 'A metal: a lattice of K atoms'],
+    Ca: ['Ca', 'granules', 'A dull silvery-grey metal, as granules or turnings.', 'Silvery grey', '#c5c8c1', 'A metal: a lattice of Ca atoms'],
+    Fe: ['Fe', 'nails', 'A grey metal: nails, wire, filings or powder.', 'Grey', '#7f838b', 'A metal: a lattice of Fe atoms'],
+    Cu: ['Cu', 'wire', 'A shiny reddish-brown metal: wire, turnings or sheets.', 'Reddish brown', '#c76b3b', 'A metal: a lattice of Cu atoms'],
+    Zn: ['Zn', 'granules', 'A bluish-grey metal. School labs use zinc granules.', 'Bluish grey', '#a6b1be', 'A metal: a lattice of Zn atoms']
+  };
+  var SOLX = { H2O: ['Colourless', '#d6ecff'], CuSO4: ['Blue', '#3f7fe8'], HCl: ['Colourless', '#e4f4dc'] };
+
+  /* picture of the substance as you would see it in a lab */
+  function vis(k, c) {
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var ink = '#1c2a55', s = '<svg viewBox="0 0 160 130" class="vis" aria-hidden="true"><defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient></defs>';
+    var jar = '<path d="M42 22 L42 112 Q42 122 52 122 L108 122 Q118 122 118 112 L118 22" fill="none" stroke="' + ink + '" stroke-width="3"/><rect x="36" y="13" width="88" height="9" rx="3" fill="' + ink + '" opacity=".85"/>';
+    var dish = '<ellipse cx="80" cy="112" rx="66" ry="11" fill="#e9eef6" stroke="' + ink + '" stroke-width="2"/>';
+    var i, x, y, h = '';
+    if (k === 'gas1' || k === 'gas2') {
+      h += '<rect x="44" y="24" width="72" height="96" rx="6" fill="' + c + '" opacity=".45"/>';
+      for (i = 0; i < 12; i++) {
+        x = 50 + (i % 3) * 22 + rnd() * 10; y = 32 + Math.floor(i / 3) * 22 + rnd() * 10;
+        h += '<g class="mol" style="animation-delay:' + (rnd() * 3).toFixed(2) + 's"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + c + '" stroke="' + ink + '" stroke-width="1.2"/>' +
+          (k === 'gas2' ? '<circle cx="' + (x + 7).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.5" fill="' + c + '" stroke="' + ink + '" stroke-width="1.2"/>' : '') + '</g>';
+      }
+      h += jar;
+    } else if (k === 'oil') {
+      h += '<rect x="44" y="58" width="72" height="62" rx="6" fill="#f0d27e" opacity=".55"/><path d="M58 118 L64 92 L92 86 L104 104 L98 118 Z" fill="' + c + '" stroke="' + ink + '" stroke-width="2"/><path d="M58 118 L64 92 L92 86 L104 104 L98 118 Z" fill="url(#shine)"/>' + jar +
+        '<text x="80" y="52" text-anchor="middle" font-size="10" fill="' + ink + '" opacity=".7">kerosene</text>';
+    } else if (k === 'ribbon') {
+      h += '<path d="M14 84 C40 34 62 116 86 70 S132 36 148 72" fill="none" stroke="' + ink + '" stroke-width="17" stroke-linecap="round"/><path d="M14 84 C40 34 62 116 86 70 S132 36 148 72" fill="none" stroke="' + c + '" stroke-width="12" stroke-linecap="round"/><path d="M14 82 C40 32 62 114 86 68 S132 34 148 70" fill="none" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/>';
+    } else if (k === 'foil') {
+      var p = 'M20 40 L58 22 L96 34 L140 20 L146 70 L132 108 L88 98 L46 114 L16 86 Z';
+      h += '<path d="' + p + '" fill="' + c + '" stroke="' + ink + '" stroke-width="2"/><path d="' + p + '" fill="url(#shine)"/><path d="M58 22 L66 70 L46 114 M96 34 L88 98 M66 70 L140 20 M66 70 L132 108" stroke="' + ink + '" stroke-width="1" opacity=".3" fill="none"/>';
+    } else if (k === 'lumps') {
+      h += dish;
+      [[30, 104], [62, 96], [94, 102], [72, 76], [112, 100]].forEach(function (q, j) {
+        var r = 13 + (j % 2) * 5, pts = [];
+        for (var a = 0; a < 7; a++) { var rr = r * (0.75 + rnd() * 0.4), an = a / 7 * Math.PI * 2; pts.push((q[0] + 10 + rr * Math.cos(an)).toFixed(1) + ',' + (q[1] - 2 + rr * 0.8 * Math.sin(an)).toFixed(1)); }
+        h += '<polygon points="' + pts.join(' ') + '" fill="' + c + '" stroke="#000" stroke-width="1.5"/><polygon points="' + pts.join(' ') + '" fill="url(#shine)" opacity=".5"/>';
+      });
+    } else if (k === 'powder') {
+      h += dish + '<path d="M28 110 Q80 30 132 110 Z" fill="' + c + '" stroke="#b08a00" stroke-width="2"/>';
+      for (i = 0; i < 18; i++) h += '<circle cx="' + (50 + rnd() * 60).toFixed(1) + '" cy="' + (70 + rnd() * 36).toFixed(1) + '" r="1.6" fill="#b08a00" opacity=".6"/>';
+      h += '<polygon points="120,100 128,88 138,98 132,110" fill="' + c + '" stroke="#b08a00" stroke-width="1.5"/>';
+    } else if (k === 'granules') {
+      h += dish;
+      for (i = 0; i < 14; i++) {
+        x = 30 + rnd() * 100; y = 92 + rnd() * 16;
+        h += '<ellipse cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="' + (6 + rnd() * 4).toFixed(1) + '" ry="' + (4 + rnd() * 3).toFixed(1) + '" fill="' + c + '" stroke="' + ink + '" stroke-width="1.3"/><ellipse cx="' + (x - 2).toFixed(1) + '" cy="' + (y - 1.5).toFixed(1) + '" rx="3" ry="1.6" fill="#fff" opacity=".6"/>';
+      }
+    } else if (k === 'nails') {
+      h += dish;
+      [[24, 84, -8], [40, 66, 6]].forEach(function (n) {
+        h += '<g transform="rotate(' + n[2] + ' 80 80)"><rect x="' + n[0] + '" y="' + n[1] + '" width="100" height="8" rx="2" fill="' + c + '" stroke="' + ink + '" stroke-width="1.5"/><rect x="' + (n[0] - 6) + '" y="' + (n[1] - 5) + '" width="8" height="18" rx="2" fill="' + c + '" stroke="' + ink + '" stroke-width="1.5"/><path d="M' + (n[0] + 100) + ' ' + n[1] + ' L' + (n[0] + 114) + ' ' + (n[1] + 4) + ' L' + (n[0] + 100) + ' ' + (n[1] + 8) + ' Z" fill="' + c + '" stroke="' + ink + '" stroke-width="1.5"/><rect x="' + n[0] + '" y="' + n[1] + '" width="100" height="3" fill="#fff" opacity=".45"/></g>';
+      });
+      for (i = 0; i < 16; i++) { x = 40 + rnd() * 80; y = 104 + rnd() * 10; h += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + (x + 4).toFixed(1) + '" y2="' + (y - 2).toFixed(1) + '" stroke="' + c + '" stroke-width="2"/>'; }
+    } else if (k === 'wire') {
+      for (i = 0; i < 7; i++) h += '<ellipse cx="' + (40 + i * 13) + '" cy="68" rx="11" ry="34" fill="none" stroke="' + ink + '" stroke-width="7"/><ellipse cx="' + (40 + i * 13) + '" cy="68" rx="11" ry="34" fill="none" stroke="' + c + '" stroke-width="4.5"/>';
+      h += '<path d="M29 68 L8 96 M131 68 L152 40" stroke="' + ink + '" stroke-width="7" stroke-linecap="round"/><path d="M29 68 L8 96 M131 68 L152 40" stroke="' + c + '" stroke-width="4.5" stroke-linecap="round"/>';
+    } else if (k === 'liquid') {
+      h += '<path d="M68 16 L68 52 L32 114 Q30 122 38 122 L122 122 Q130 122 128 114 L92 52 L92 16" fill="none" stroke="' + ink + '" stroke-width="3"/><path d="M50 82 L110 82 L128 114 Q130 120 122 120 L38 120 Q30 120 32 114 Z" fill="' + c + '" opacity=".85"/><rect x="62" y="10" width="36" height="7" rx="3" fill="' + ink + '" opacity=".85"/>';
+    }
+    return s + h + '</svg>';
+  }
   var ATOM = { H: '#ffffff', C: '#444b5a', N: '#4c6ef5', O: '#ff5c5c', Na: '#a974ff', Mg: '#3fbf6a', Al: '#c5cbd6', S: '#ffd93b', Cl: '#5fe08a', K: '#c08bff', Ca: '#9ad0c5', Fe: '#d9803d', Cu: '#d58c56', Zn: '#8ca6c9' };
 
   /* ---------- reactions: key = sorted ids joined by + ---------- */
@@ -128,13 +205,17 @@
     S.sel = id;
     document.querySelectorAll('.el.sel').forEach(function (x) { x.classList.remove('sel'); });
     var tile = pt.querySelector('[data-id="' + id + '"]'); if (tile) tile.classList.add('sel');
-    var html;
-    if (SOL[id]) html = '<div class="sym" style="background:' + SOL[id].col + ';font-size:1.1rem">' + SOL[id].f + '</div><h3>' + SOL[id].name + '</h3><p>' + SOL[id].fact + '</p>';
-    else {
-      var e = RAW.filter(function (r) { return r[1] === id; })[0], f = FACTS[id];
-      html = '<div class="sym c-' + e[5] + '">' + id + '</div><h3>' + e[2] + '</h3><p class="small">Atomic number ' + e[0] + ', group ' + e[3] + ', period ' + e[4] + '. ' + CAT[e[5]] + ', ' + f[0].toLowerCase() + ' at room temperature.</p><p>' + f[1] + '</p>';
+    var html, row = function (k, v) { return '<dt>' + k + '</dt><dd>' + v + '</dd>'; };
+    if (SOL[id]) {
+      var so = SOL[id], sx = SOLX[id];
+      html = '<div class="el-card"><div class="el-vis">' + vis('liquid', sx[1]) + '</div><div><div class="el-name"><span class="sym" style="background:' + so.col + ';font-size:1.05rem">' + so.f + '</span><div><h3>' + so.name + '</h3><span class="small">From the solutions shelf</span></div></div><p>' + so.fact + '</p></div><dl class="facts">' +
+        row('Formula', so.f) + row('At room temperature', '<span class="state s-liquid">Liquid</span> <span class="small">a solution in water</span>') + row('Colour', '<i class="swatch" style="background:' + sx[1] + '"></i>' + sx[0]) + '</dl></div>';
+    } else {
+      var e = RAW.filter(function (r) { return r[1] === id; })[0], f = FACTS[id], x = ELX[id], st = f[0].toLowerCase();
+      html = '<div class="el-card"><div class="el-vis">' + vis(x[1], x[4]) + '</div><div><div class="el-name"><span class="sym c-' + e[5] + '">' + id + '</span><div><h3>' + e[2] + '</h3><span class="small">Atomic number ' + e[0] + ', group ' + e[3] + ', period ' + e[4] + '. ' + CAT[e[5]] + '.</span></div></div><p>' + f[1] + '</p></div><dl class="facts">' +
+        row('Formula', x[0] + ' <span class="small">(' + x[5].charAt(0).toLowerCase() + x[5].slice(1) + ')</span>') + row('At room temperature', '<span class="state s-' + st + '">' + f[0] + '</span>') + row('What it looks like', x[2]) + row('Colour', '<i class="swatch" style="background:' + x[4] + '"></i>' + x[3]) + (VAL[id] ? row('Valency', VAL[id]) : '') + '</dl></div>';
     }
-    $('info').innerHTML = html + '<div class="btns" style="margin-top:8px;clear:both"><button class="btn brand" id="addSel">Add ' + label(id) + ' to beaker</button></div>';
+    $('info').innerHTML = html + '<div class="btns" style="margin-top:10px"><button class="btn brand" id="addSel">Add ' + label(id) + ' to ' + (S.mode === 'build' ? 'the tray' : 'beaker') + '</button></div>';
     $('addSel').onclick = function () { add(id); };
     check();
   }
@@ -176,7 +257,9 @@
   var liquid = $('liquid'), fx = $('fx');
   function setLiquid(col, level) { liquid.setAttribute('y', 258 - level); liquid.setAttribute('height', level); liquid.setAttribute('fill', col); }
   function drawBeaker() {
-    $('contents').innerHTML = S.beaker.length ? S.beaker.map(function (id) { return '<span class="chip">' + label(id) + (S.amt[id] > 1 ? ' ×' + S.amt[id] : '') + ' <span class="small">' + nameOf(id) + '</span></span>'; }).join('') : '<span class="small">Empty beaker. Drop up to two substances here.</span>';
+    $('contents').innerHTML = S.beaker.length ? S.beaker.map(function (id) { return '<span class="chip"><button class="cnt" data-rm="' + id + '" aria-label="Take out some ' + nameOf(id) + '">−</button>' + label(id) + (S.amt[id] > 1 ? ' ×' + S.amt[id] : '') + ' <span class="small">' + nameOf(id) + '</span><button class="cnt" data-more="' + id + '" aria-label="Add more ' + nameOf(id) + '">+</button></span>'; }).join('') : '<span class="small">Empty beaker. Drop up to two substances here.</span>';
+    $('contents').querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { removeOne(b.dataset.rm); }; });
+    $('contents').querySelectorAll('[data-more]').forEach(function (b) { b.onclick = function () { add(b.dataset.more); }; });
     if (!S.reacted) {
       var sol = S.beaker.filter(function (id) { return SOL[id]; })[0];
       setLiquid(sol ? SOL[sol].col : '#e8f0fb', sol ? 120 : (S.beaker.length ? 26 : 0));
@@ -196,6 +279,12 @@
       if (r && r.need === 'none') setTimeout(function () { react(r); }, 350);
     }
     check();
+  }
+  function removeOne(id) {
+    if (S.reacted) { toast('The reaction has already happened. Wash the beaker to start again.'); return; }
+    var n = (S.amt[id] || 1) - 1;
+    if (n > 0) S.amt[id] = n; else { delete S.amt[id]; S.beaker = S.beaker.filter(function (x) { return x !== id; }); }
+    drawBeaker(); $('observe').innerHTML = ''; check();
   }
   function key() { return S.beaker.slice().sort().join('+'); }
   function act(a) {
@@ -279,16 +368,14 @@
     if (S.mode === 'build') {
       g.innerHTML = '<h3>Build a molecule</h3><p class="small">Add atoms from the periodic table, as many of each as you need. Tap H twice and O once, then <b>Join the atoms</b> to make water. Use + and − on the tray to change the counts.</p>' +
         '<p class="small"><b>Valency tip:</b> it tells you how many bonds an atom makes. H makes 1, O makes 2, N makes 3 and C makes 4.</p>' +
-        '<h3 style="margin-top:10px">Molecules built: ' + MOL.filter(function (m) { return S.molFound[m[0]]; }).length + ' of ' + MOL.length + '</h3><div class="found">' +
-        MOL.map(function (m) { return S.molFound[m[0]] ? '<span class="got" title="' + m[1] + '">' + m[0] + '</span>' : '<span title="Not built yet">?</span>'; }).join('') + '</div>' +
-        '<p class="small" style="margin-top:8px">Challenges: water, carbon dioxide, methane, ammonia, sulphuric acid, glucose.</p>';
+        '<p class="small"><b>Challenges:</b> water, carbon dioxide, methane, ammonia, sulphuric acid, glucose.</p>';
       return;
     }
     if (S.mode === 'explore') {
       g.innerHTML = '<h3>Free explore</h3><p class="small">Mix any two substances, then try heating, stirring, waiting or a burning splint. Each new reaction goes into your lab book. Try sodium with water, or carbon with hydrogen.</p>';
       return;
     }
-    var e = EXP[S.exp], steps = e.steps, h = '<h3>Guided experiment</h3><div class="exp-pick">' + EXP.map(function (x, i) { return '<button data-x="' + i + '" class="' + (i === S.exp ? 'on' : '') + '"><b>' + x.t + '</b><span class="small">' + x.d + '</span></button>'; }).join('') + '</div><ol class="steps-list">';
+    var e = EXP[S.exp], steps = e.steps, h = '<div class="guide-top"><h3>Guided experiment</h3><div class="exp-pick">' + EXP.map(function (x, i) { return '<button data-x="' + i + '" class="' + (i === S.exp ? 'on' : '') + '">' + x.t + '</button>'; }).join('') + '</div></div><p class="small exp-desc">' + e.d + '</p><ol class="steps-list">';
     steps.forEach(function (s, i) { h += '<li class="' + (i < S.step ? 'done' : i === S.step ? 'now' : '') + '">' + s[0] + '</li>'; });
     h += '</ol>';
     if (S.step >= steps.length) {
@@ -307,15 +394,18 @@
   }
   function check() {
     if (S.mode === 'guided') {
-      var st = EXP[S.exp].steps;
+      var st = EXP[S.exp].steps; S.step = 0;
       while (S.step < st.length && st[S.step][1]()) S.step++;
     }
     drawGuide();
   }
   function drawBook() {
     var keys = Object.keys(R), n = keys.filter(function (k) { return S.found[k]; }).length;
-    $('book').innerHTML = '<h3>My lab book</h3><p class="small">' + n + ' of ' + keys.length + ' reactions discovered. Undiscovered ones stay hidden until you find them.</p><div class="found">' +
-      keys.map(function (k) { return S.found[k] ? '<span class="got" title="' + R[k].eq + '">' + R[k].name.split(' (')[0] + '</span>' : '<span>?</span>'; }).join('') + '</div>';
+    var mn = MOL.filter(function (m) { return S.molFound[m[0]]; }).length;
+    $('book').innerHTML = '<div class="book-grid"><div><h3>My lab book: reactions</h3><p class="small">' + n + ' of ' + keys.length + ' reactions discovered. Undiscovered ones stay hidden until you find them.</p><div class="found">' +
+      keys.map(function (k) { return S.found[k] ? '<span class="got" title="' + R[k].eq + '">' + R[k].name.split(' (')[0] + '</span>' : '<span>?</span>'; }).join('') + '</div></div>' +
+      '<div><h3>Molecules built</h3><p class="small">' + mn + ' of ' + MOL.length + ' molecules. Build them in "Build a molecule".</p><div class="found">' +
+      MOL.map(function (m) { return S.molFound[m[0]] ? '<span class="got" title="' + m[1] + '">' + m[0] + '</span>' : '<span title="Not built yet">?</span>'; }).join('') + '</div></div></div>';
   }
 
   /* ---------- modes ---------- */
@@ -364,7 +454,7 @@
       obs('<span class="type">Molecule built</span><div class="eqn" style="font-size:1.8rem">' + m[0] + '</div><b>' + m[1] + '</b>' +
         '<p><b>How the atoms join:</b> ' + m[3] + '</p><p>' + m[4] + '</p><p class="small">Valency: ' + ids.map(function (k) { return k + ' ' + (VAL[k] || '?'); }).join(', ') + '.</p>');
       if (isNew) { toast('New molecule: ' + m[1] + '!'); if (['H₂SO₄', 'C₆H₁₂O₆'].indexOf(m[0]) >= 0) addSticker('lab-' + m[0]); }
-      drawGuide(); return;
+      drawBook(); return;
     }
     // closest hint: same set of elements with different counts
     var same = MOL.filter(function (x) { var k = Object.keys(x[2]); return k.length === ids.length && ids.every(function (i) { return x[2][i]; }); });
@@ -379,5 +469,9 @@
   $('mGuided').onclick = function () { mode('guided'); };
   $('mExplore').onclick = function () { mode('explore'); };
 
-  drawBeaker(); drawBook(); check();
+  function intro() {
+    $('info').innerHTML = '<h3>Element card</h3><p class="small">Tap any coloured element to see how it really looks at room temperature: a gas in a jar, a shiny metal, a yellow powder. Try sodium (Na) or chlorine (Cl).</p><div class="thumbs">' +
+      [['Cl', 'A gas'], ['Na', 'A metal under kerosene'], ['S', 'A powder']].map(function (t) { var x = ELX[t[0]]; return '<figure><div class="el-vis">' + vis(x[1], x[4]) + '</div><figcaption>' + t[1] + ': ' + nameOf(t[0]).toLowerCase() + '</figcaption></figure>'; }).join('') + '</div>';
+  }
+  intro(); drawBeaker(); drawBook(); check();
 })();

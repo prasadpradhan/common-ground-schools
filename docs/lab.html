@@ -36,20 +36,21 @@
     </div>
   </div>
 
+  <section class="guide" id="guide" aria-live="polite"></section>
   <div class="bench">
+    <div class="leftcol">
     <section class="shelf" aria-label="Periodic table and chemicals">
       <div class="pt-col">
       <h3>Pick from the periodic table</h3>
-      <p class="small">Tap an element to read about it. Drag it into the beaker, or tap <b>Add to beaker</b>.</p>
+      <p class="small">Tap an element to see what it looks like. Drag it into the beaker, or tap <b>Add to beaker</b>.</p>
       <div class="ptable" id="ptable"></div>
       <div class="legend" id="legend"></div>
       </div>
-      <div class="side-col">
-      <h3>Solutions shelf</h3>
+      <h3 class="shelf-h">Solutions shelf</h3>
       <div class="bottles" id="bottles"></div>
-      <div class="info" id="info"><p class="small">No element picked yet. Try sodium (Na), the soft metal kept in oil.</p></div>
-      </div>
     </section>
+    <section class="info" id="info" aria-live="polite"></section>
+    </div>
 
     <div class="rightcol">
     <section class="center">
@@ -64,7 +65,7 @@
           <g stroke="#1c2a55" stroke-width="2" opacity=".35"><line x1="200" y1="100" x2="216" y2="100"/><line x1="206" y1="140" x2="216" y2="140"/><line x1="200" y1="180" x2="216" y2="180"/><line x1="206" y1="220" x2="216" y2="220"/></g>
           <g id="flame" opacity="0"><ellipse cx="130" cy="275" rx="20" ry="10" fill="#ff9a1f"/></g>
         </svg>
-        <div class="contents" id="contents"><span class="small">Empty beaker. Drop up to two substances here.</span></div>
+        <div class="contents" id="contents"></div>
       </div>
       <div class="tools">
         <button class="tool" data-a="heat">🔥 Heat</button>
@@ -80,12 +81,9 @@
       <div class="observe" id="observe" role="status" aria-live="polite"></div>
     </section>
 
-    <aside class="side">
-      <div id="guide"></div>
-      <div id="book"></div>
-    </aside>
     </div>
   </div>
+  <section class="book" id="book"></section>
 </main>
 <footer class="foot"><div class="wrap">Demo simulation built for learning. The reactions follow the CBSE Class 10 Science chapters on chemical reactions and on metals and non-metals. A subject expert has not reviewed it yet.</div></footer>
 <div class="toast" id="toast"></div>
