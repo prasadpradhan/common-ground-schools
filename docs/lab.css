@@ -69,3 +69,5 @@ body.lab{background:#eef6f2}
 .found span.got{background:var(--mint-soft);color:#0f6a4a}
 .pt-col{overflow-x:auto}
 @media (max-width:760px){.ptable{min-width:560px}}
+.cnt{font:800 1rem var(--text);width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;line-height:1;padding:0}
+.tools[hidden]{display:none}

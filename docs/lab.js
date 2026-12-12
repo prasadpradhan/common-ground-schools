@@ -65,9 +65,44 @@
     'Cl+Na_cold': ''
   };
   var NOBLE = ['He', 'Ne', 'Ar', 'Kr'];
+  var VAL = { H: '1', O: '2', C: '4', N: '3', Cl: '1', Na: '1', K: '1', S: '2 (6 in sulphuric acid)', Ca: '2', Mg: '2', Al: '3', Fe: '2 or 3', Cu: '2', Zn: '2' };
+  /* [formula, name, counts, structure, fact] */
+  var MOL = [
+    ['H₂', 'Hydrogen gas', { H: 2 }, 'H–H', 'Hydrogen atoms never stay alone: two share their electrons.'],
+    ['O₂', 'Oxygen gas', { O: 2 }, 'O=O, a double bond', 'The oxygen you breathe is O₂, not single O atoms.'],
+    ['N₂', 'Nitrogen gas', { N: 2 }, 'N≡N, a triple bond', 'The triple bond is very strong, which is why nitrogen in air hardly reacts.'],
+    ['Cl₂', 'Chlorine gas', { Cl: 2 }, 'Cl–Cl', 'A poisonous greenish-yellow gas.'],
+    ['H₂O', 'Water', { H: 2, O: 1 }, 'H–O–H, a bent shape', 'Oxygen has a valency of 2, so it holds two hydrogen atoms.'],
+    ['H₂O₂', 'Hydrogen peroxide', { H: 2, O: 2 }, 'H–O–O–H', 'A mild antiseptic for cleaning wounds. Same atoms as water plus one more oxygen, and a very different substance.'],
+    ['CO₂', 'Carbon dioxide', { C: 1, O: 2 }, 'O=C=O, a straight line', 'Carbon has a valency of 4: two double bonds to oxygen use all four.'],
+    ['CO', 'Carbon monoxide', { C: 1, O: 1 }, 'C≡O', 'A poisonous gas made when fuel burns without enough air.'],
+    ['CH₄', 'Methane', { C: 1, H: 4 }, 'Carbon in the centre with four H around it', 'The main gas in natural gas and biogas. Carbon (valency 4) holds four hydrogens.'],
+    ['C₂H₆O', 'Ethanol', { C: 2, H: 6, O: 1 }, 'CH₃–CH₂–OH', 'The alcohol in sanitisers. Written as C₂H₅OH in your textbook.'],
+    ['C₆H₁₂O₆', 'Glucose', { C: 6, H: 12, O: 6 }, 'A ring of carbon atoms with OH groups', 'Plants make glucose by photosynthesis. Your body burns it for energy.'],
+    ['NH₃', 'Ammonia', { N: 1, H: 3 }, 'Nitrogen with three H, a pyramid shape', 'Used to make fertilisers. Nitrogen has a valency of 3.'],
+    ['HCl', 'Hydrogen chloride', { H: 1, Cl: 1 }, 'H–Cl', 'Dissolved in water it is hydrochloric acid, the acid in your stomach.'],
+    ['HNO₃', 'Nitric acid', { H: 1, N: 1, O: 3 }, 'H–O–NO₂', 'A strong acid used to make fertilisers and explosives.'],
+    ['H₂SO₄', 'Sulphuric acid', { H: 2, S: 1, O: 4 }, 'Sulphur in the centre, two =O and two –OH around it', 'Called the king of chemicals because so many industries use it. Car batteries contain it.'],
+    ['SO₂', 'Sulphur dioxide', { S: 1, O: 2 }, 'O=S=O, a bent shape', 'A gas from burning fuels that causes acid rain.'],
+    ['NaCl', 'Sodium chloride (table salt)', { Na: 1, Cl: 1 }, 'Na⁺ and Cl⁻ ions held by opposite charges', 'An ionic compound: sodium gives its one outer electron to chlorine.'],
+    ['NaOH', 'Sodium hydroxide', { Na: 1, O: 1, H: 1 }, 'Na⁺ and OH⁻', 'A strong base used to make soap.'],
+    ['NaHCO₃', 'Sodium hydrogencarbonate (baking soda)', { Na: 1, H: 1, C: 1, O: 3 }, 'Na⁺ and HCO₃⁻', 'Makes cakes and dhokla fluffy by giving off carbon dioxide.'],
+    ['KCl', 'Potassium chloride', { K: 1, Cl: 1 }, 'K⁺ and Cl⁻', 'Used in low-sodium salt and fertilisers.'],
+    ['CaO', 'Calcium oxide (quicklime)', { Ca: 1, O: 1 }, 'Ca²⁺ and O²⁻', 'Used to make cement and whitewash.'],
+    ['CaCO₃', 'Calcium carbonate', { Ca: 1, C: 1, O: 3 }, 'Ca²⁺ and CO₃²⁻', 'Chalk, marble and limestone are all calcium carbonate.'],
+    ['MgO', 'Magnesium oxide', { Mg: 1, O: 1 }, 'Mg²⁺ and O²⁻', 'The white powder left when magnesium ribbon burns.'],
+    ['Al₂O₃', 'Aluminium oxide', { Al: 2, O: 3 }, '2 Al³⁺ and 3 O²⁻', 'A thin layer of it protects aluminium utensils.'],
+    ['Fe₂O₃', 'Iron(III) oxide (rust)', { Fe: 2, O: 3 }, '2 Fe³⁺ and 3 O²⁻', 'The main part of rust on iron left in moist air.'],
+    ['CuO', 'Copper(II) oxide', { Cu: 1, O: 1 }, 'Cu²⁺ and O²⁻', 'The black coating on heated copper.'],
+    ['ZnO', 'Zinc oxide', { Zn: 1, O: 1 }, 'Zn²⁺ and O²⁻', 'Used in sunscreen and calamine lotion.']
+  ];
+  var SUB = '₀₁₂₃₄₅₆₇₈₉';
+  function sub(n) { return n > 1 ? String(n).split('').map(function (d) { return SUB[+d]; }).join('') : ''; }
+  function sameCounts(a, b) { var ka = Object.keys(a), kb = Object.keys(b); return ka.length === kb.length && ka.every(function (k) { return a[k] === b[k]; }); }
 
   /* ---------- state ---------- */
-  var S = { mode: 'guided', sel: null, beaker: [], reacted: null, exp: 0, step: 0, found: {}, quiz: null };
+  var S = { mode: 'guided', sel: null, beaker: [], amt: {}, reacted: null, exp: 0, step: 0, found: {}, quiz: null, atoms: {}, molFound: {} };
+  try { S.molFound = JSON.parse(localStorage.getItem('cg-lab-molecules') || '{}'); } catch (e) {}
   try { S.found = JSON.parse(localStorage.getItem('cg-lab-found') || '{}'); } catch (e) {}
   function saveFound() { try { localStorage.setItem('cg-lab-found', JSON.stringify(S.found)); } catch (e) {} }
   function addSticker(id) { try { var s = JSON.parse(localStorage.getItem('cg-stickers') || '{}'); s[id] = Date.now(); localStorage.setItem('cg-stickers', JSON.stringify(s)); } catch (e) {} }
@@ -141,7 +176,7 @@
   var liquid = $('liquid'), fx = $('fx');
   function setLiquid(col, level) { liquid.setAttribute('y', 258 - level); liquid.setAttribute('height', level); liquid.setAttribute('fill', col); }
   function drawBeaker() {
-    $('contents').innerHTML = S.beaker.length ? S.beaker.map(function (id) { return '<span class="chip">' + label(id) + ' <span class="small">' + nameOf(id) + '</span></span>'; }).join('') : '<span class="small">Empty beaker. Drop up to two substances here.</span>';
+    $('contents').innerHTML = S.beaker.length ? S.beaker.map(function (id) { return '<span class="chip">' + label(id) + (S.amt[id] > 1 ? ' ×' + S.amt[id] : '') + ' <span class="small">' + nameOf(id) + '</span></span>'; }).join('') : '<span class="small">Empty beaker. Drop up to two substances here.</span>';
     if (!S.reacted) {
       var sol = S.beaker.filter(function (id) { return SOL[id]; })[0];
       setLiquid(sol ? SOL[sol].col : '#e8f0fb', sol ? 120 : (S.beaker.length ? 26 : 0));
@@ -151,9 +186,10 @@
     }
   }
   function add(id) {
+    if (S.mode === 'build') { buildAdd(id); return; }
     if (S.reacted) { toast('Wash the beaker first to start a new experiment.'); return; }
-    if (S.beaker.indexOf(id) >= 0) { toast(label(id) + ' is already in the beaker.'); return; }
-    if (S.beaker.length >= 2) { toast('Two substances at a time. Wash the beaker to start again.'); return; }
+    if (S.beaker.indexOf(id) >= 0) { S.amt[id] = (S.amt[id] || 1) + 1; drawBeaker(); toast('More ' + nameOf(id) + ' added. In a real reaction the amounts follow the balanced equation, for example 2H₂ + O₂ → 2H₂O.'); return; }
+    if (S.beaker.length >= 2) { toast('The lab mixes two substances at a time. To join three or more kinds of atoms, like H₂SO₄, use "Build a molecule".'); return; }
     S.beaker.push(id); drawBeaker(); $('observe').innerHTML = '';
     if (S.beaker.length === 2) {
       var r = R[key()];
@@ -163,7 +199,7 @@
   }
   function key() { return S.beaker.slice().sort().join('+'); }
   function act(a) {
-    if (a === 'clear') { S.beaker = []; S.reacted = null; $('flame').setAttribute('opacity', 0); drop.classList.remove('hot'); drawBeaker(); $('observe').innerHTML = ''; check(); return; }
+    if (a === 'clear') { S.beaker = []; S.amt = {}; S.reacted = null; S.popped = false; $('flame').setAttribute('opacity', 0); drop.classList.remove('hot'); drawBeaker(); $('observe').innerHTML = ''; check(); return; }
     if (a === 'heat') { $('flame').setAttribute('opacity', 1); drop.classList.add('hot'); setTimeout(function () { $('flame').setAttribute('opacity', 0); drop.classList.remove('hot'); }, 1800); }
     S.lastAction = a;
     if (S.reacted) {
@@ -220,13 +256,13 @@
       ['Drag sodium (Na) into the beaker', function () { return has('Na'); }],
       ['Add chlorine (Cl)', function () { return has('Cl'); }],
       ['Heat the beaker', function () { return S.reacted === R['Cl+Na']; }]],
-      quiz: ['Sodium has a valency of 1 and chlorine has a valency of 1. What is the formula of table salt?', ['NaCl', 'NaCl₂', 'Na₂Cl'], 0, 'One sodium joins one chlorine, so the formula is NaCl.'] },
+      quiz: ['Sodium has a valency of 1 and chlorine has a valency of 1. What is the formula of table salt?', ['NaCl₂', 'NaCl', 'Na₂Cl'], 1, 'One sodium joins one chlorine, so the formula is NaCl.'] },
     { t: 'Burn a magnesium ribbon', d: 'The CBSE Class 10 opening activity, without the burnt fingers.', steps: [
       ['Pick magnesium (Mg)', function () { return S.sel === 'Mg' || has('Mg'); }],
       ['Put magnesium in the beaker', function () { return has('Mg'); }],
       ['Add oxygen (O)', function () { return has('O'); }],
       ['Heat it and watch the light', function () { return S.reacted === R['Mg+O']; }]],
-      quiz: ['Two substances join to make one new substance. What type of reaction is this?', ['Combination', 'Decomposition', 'Displacement'], 0, 'Magnesium and oxygen combine into one product, magnesium oxide.'] },
+      quiz: ['Two substances join to make one new substance. What type of reaction is this?', ['Decomposition', 'Displacement', 'Combination'], 2, 'Magnesium and oxygen combine into one product, magnesium oxide.'] },
     { t: 'Iron nail in copper sulphate', d: 'Watch a blue solution turn green.', steps: [
       ['Pour copper sulphate solution (CuSO₄) from the shelf', function () { return has('CuSO4'); }],
       ['Drop in iron (Fe)', function () { return has('Fe'); }],
@@ -236,10 +272,18 @@
       ['Pour dilute hydrochloric acid (HCl)', function () { return has('HCl'); }],
       ['Add zinc (Zn) and watch the bubbles', function () { return S.reacted === R['HCl+Zn']; }],
       ['Bring a burning splint to the mouth of the beaker', function () { return S.popped && S.reacted === R['HCl+Zn']; }]],
-      quiz: ['The gas burned with a pop. Which gas was it?', ['Hydrogen', 'Oxygen', 'Carbon dioxide'], 0, 'Hydrogen burns with a pop sound. That is the test for hydrogen.'] }
+      quiz: ['The gas burned with a pop. Which gas was it?', ['Oxygen', 'Hydrogen', 'Carbon dioxide'], 1, 'Hydrogen burns with a pop sound. That is the test for hydrogen.'] }
   ];
   function drawGuide() {
     var g = $('guide');
+    if (S.mode === 'build') {
+      g.innerHTML = '<h3>Build a molecule</h3><p class="small">Add atoms from the periodic table, as many of each as you need. Tap H twice and O once, then <b>Join the atoms</b> to make water. Use + and − on the tray to change the counts.</p>' +
+        '<p class="small"><b>Valency tip:</b> it tells you how many bonds an atom makes. H makes 1, O makes 2, N makes 3 and C makes 4.</p>' +
+        '<h3 style="margin-top:10px">Molecules built: ' + MOL.filter(function (m) { return S.molFound[m[0]]; }).length + ' of ' + MOL.length + '</h3><div class="found">' +
+        MOL.map(function (m) { return S.molFound[m[0]] ? '<span class="got" title="' + m[1] + '">' + m[0] + '</span>' : '<span title="Not built yet">?</span>'; }).join('') + '</div>' +
+        '<p class="small" style="margin-top:8px">Challenges: water, carbon dioxide, methane, ammonia, sulphuric acid, glucose.</p>';
+      return;
+    }
     if (S.mode === 'explore') {
       g.innerHTML = '<h3>Free explore</h3><p class="small">Mix any two substances, then try heating, stirring, waiting or a burning splint. Each new reaction goes into your lab book. Try sodium with water, or carbon with hydrogen.</p>';
       return;
@@ -275,7 +319,63 @@
   }
 
   /* ---------- modes ---------- */
-  function mode(m) { S.mode = m; $('mGuided').classList.toggle('on', m === 'guided'); $('mExplore').classList.toggle('on', m === 'explore'); act('clear'); }
+  function mode(m) {
+    S.mode = m;
+    $('mGuided').classList.toggle('on', m === 'guided'); $('mExplore').classList.toggle('on', m === 'explore'); $('mBuild').classList.toggle('on', m === 'build');
+    document.querySelector('.tools:not(#buildTools)').hidden = m === 'build'; $('buildTools').hidden = m !== 'build';
+    $('bottles').style.opacity = m === 'build' ? .4 : 1;
+    act('clear'); S.atoms = {}; if (m === 'build') drawTray();
+  }
+  $('mBuild').onclick = function () { mode('build'); };
+
+  /* ---------- molecule builder ---------- */
+  function buildAdd(id) {
+    if (SOL[id]) { toast('The builder uses single atoms. Pick elements from the periodic table.'); return; }
+    if (NOBLE.indexOf(id) >= 0) { toast(nameOf(id) + ' is a noble gas. Its outer shell is full, so it does not form molecules.'); return; }
+    var total = Object.keys(S.atoms).reduce(function (t, k) { return t + S.atoms[k]; }, 0);
+    if (total >= 24) { toast('The tray is full. Clear it to build something new.'); return; }
+    S.atoms[id] = (S.atoms[id] || 0) + 1; S.built = null; drawTray(); $('observe').innerHTML = '';
+  }
+  function drawTray() {
+    var ids = Object.keys(S.atoms);
+    $('contents').innerHTML = ids.length ? ids.map(function (id) {
+      return '<span class="chip"><button class="cnt" data-m="' + id + '" aria-label="One less ' + nameOf(id) + '">−</button> ' + id + ' ×' + S.atoms[id] + ' <button class="cnt" data-p="' + id + '" aria-label="One more ' + nameOf(id) + '">+</button></span>';
+    }).join('') : '<span class="small">The tray is empty. Add atoms: the same element can go in many times.</span>';
+    $('contents').querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { buildAdd(b.dataset.p); }; });
+    $('contents').querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { var k = b.dataset.m; S.atoms[k]--; if (!S.atoms[k]) delete S.atoms[k]; S.built = null; drawTray(); }; });
+    setLiquid('#f4f7fd', 0);
+    var balls = [], n = 0;
+    ids.forEach(function (id) { for (var i = 0; i < S.atoms[id]; i++) balls.push(id); });
+    var built = S.built;
+    fx.innerHTML = balls.map(function (id, i) {
+      var cols = 6, x = 72 + (i % cols) * 23 + (Math.floor(i / cols) % 2) * 11, y = 238 - Math.floor(i / cols) * 22;
+      if (built) { x = 130 + 46 * Math.cos(i * 2 * Math.PI / balls.length) * (balls.length > 1 ? 1 : 0); y = 170 + 46 * Math.sin(i * 2 * Math.PI / balls.length) * (balls.length > 1 ? 1 : 0); }
+      return '<circle cx="' + x + '" cy="' + y + '" r="11" fill="' + (ATOM[id] || '#ccc') + '" stroke="#1c2a55" stroke-width="2"/><text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1c2a55">' + id + '</text>';
+    }).join('') + (built ? '<circle cx="130" cy="170" r="62" fill="none" stroke="#1fa37a" stroke-width="3" stroke-dasharray="6 6"/>' : '');
+  }
+  $('clearAtoms').onclick = function () { S.atoms = {}; S.built = null; drawTray(); $('observe').innerHTML = ''; };
+  $('join').onclick = function () {
+    var ids = Object.keys(S.atoms);
+    if (!ids.length) { obs('The tray is empty. Add atoms from the periodic table first.', 'none'); return; }
+    var m = MOL.filter(function (x) { return sameCounts(x[2], S.atoms); })[0];
+    if (m) {
+      S.built = m; drawTray(); flash();
+      var isNew = !S.molFound[m[0]]; S.molFound[m[0]] = 1; try { localStorage.setItem('cg-lab-molecules', JSON.stringify(S.molFound)); } catch (e) {}
+      obs('<span class="type">Molecule built</span><div class="eqn" style="font-size:1.8rem">' + m[0] + '</div><b>' + m[1] + '</b>' +
+        '<p><b>How the atoms join:</b> ' + m[3] + '</p><p>' + m[4] + '</p><p class="small">Valency: ' + ids.map(function (k) { return k + ' ' + (VAL[k] || '?'); }).join(', ') + '.</p>');
+      if (isNew) { toast('New molecule: ' + m[1] + '!'); if (['H₂SO₄', 'C₆H₁₂O₆'].indexOf(m[0]) >= 0) addSticker('lab-' + m[0]); }
+      drawGuide(); return;
+    }
+    // closest hint: same set of elements with different counts
+    var same = MOL.filter(function (x) { var k = Object.keys(x[2]); return k.length === ids.length && ids.every(function (i) { return x[2][i]; }); });
+    var more = MOL.filter(function (x) { return ids.every(function (i) { return x[2][i] && x[2][i] >= S.atoms[i]; }); });
+    var have = ids.map(function (k) { return k + sub(S.atoms[k]); }).join('');
+    var h = '<b>' + have + ' is not a stable molecule.</b> ';
+    if (same.length) h += 'With these elements you can make ' + same.map(function (x) { return x[0] + ' (' + x[1].split(' (')[0] + ': ' + Object.keys(x[2]).map(function (k) { return x[2][k] + ' ' + k; }).join(', ') + ')'; }).join(' or ') + '. Change the counts with + and −.';
+    else if (more.length) h += 'Add more atoms. These elements appear in ' + more.slice(0, 3).map(function (x) { return x[0] + ' (' + x[1].split(' (')[0] + ')'; }).join(', ') + '.';
+    else h += 'Check the valencies: H makes 1 bond, O makes 2, N makes 3, C makes 4. Every bond needs a partner.';
+    obs(h, 'none');
+  };
   $('mGuided').onclick = function () { mode('guided'); };
   $('mExplore').onclick = function () { mode('explore'); };
 

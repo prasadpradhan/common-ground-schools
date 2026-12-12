@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gram sabha role-play | Common Ground</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="history.css">
+<style>
+body.civ{background:#f1eef8}
+.civ .modes button.on{background:#5b3fa0}
+.civ .story,.civ .panel{box-shadow:5px 5px 0 #5b3fa0}
+.voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
+.voice{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px;cursor:pointer;font:inherit;text-align:left;position:relative}
+.voice .face{font-size:2rem}
+.voice .ask{display:inline-block;margin-top:6px;background:#efe9fb;color:#5b3fa0;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.85rem}
+.voice.heard{border-color:var(--mint);background:#f5fcf8}
+.voice.heard::after{content:"Heard ✓";position:absolute;top:10px;right:12px;font-weight:800;color:var(--mint);font-size:.85rem}
+.voice .said{display:none;margin-top:8px;color:var(--ink-2)}
+.voice.heard .said{display:block}
+.fund{font:800 2rem var(--display);color:#5b3fa0}
+.projects{display:grid;gap:8px;margin-top:10px}
+.projects button{font:inherit;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer}
+.projects button.pick{border-color:var(--ink);background:var(--pencil-soft)}
+.projects .tally{float:right;font-weight:800;color:#5b3fa0}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.tier{background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px}
+.tier b{font-family:var(--display);font-size:1.1rem}
+</style>
+</head>
+<body class="his civ">
+<div class="demo-bar">Civics demo. Shivpur is a made-up village. Draft content based on the CBSE Class 10 chapter "Federalism". A subject expert has not reviewed it yet.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">common <b>/</b> ground <span class="small">for schools</span></a>
+  <nav class="main">
+    <a href="home.html">Student home</a>
+    <a href="learn.html">Maths</a>
+    <a href="lab.html">Science lab</a>
+    <a href="history.html">History</a>
+    <a href="geo.html">Geography</a>
+    <a href="civics.html" class="on">Civics</a>
+    <a href="school.html#teacher">Staff view</a>
+    <a href="index.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="kid-head his-head">
+    <div>
+      <div class="crumbs">Political science, Class 10: Federalism (decentralisation in India)</div>
+      <h1>You are the sarpanch of Shivpur</h1>
+      <p class="lead">The gram sabha of Shivpur is meeting today. The panchayat has money for only one project this year, and five people want five different things. Listen to everyone, decide, and explain your choice.</p>
+    </div>
+    <div class="modes" role="tablist" aria-label="Where are you learning">
+      <button id="mHome" class="on">At home</button>
+      <button id="mClass">In class</button>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>1. Hear the villagers</h2>
+    <p id="voiceIntro">Tap each person to hear what they want. A good sarpanch listens to everyone before deciding.</p>
+    <div class="voices" id="voices"></div>
+  </section>
+
+  <section class="panel" id="decide">
+    <h2>2. Decide</h2>
+    <p>This year's fund: <span class="fund">₹5 lakh</span>. Every project below costs about that much.</p>
+    <div class="projects" id="projects"></div>
+    <div id="decideOut"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. How local government works</h2>
+    <p>Shivpur is one village, but it is part of a bigger system. Since 1992, local government has been the third tier of India's democracy, after the Union and the State governments.</p>
+    <div class="tiers">
+      <div class="tier"><b>Gram sabha</b><p class="small">All the voters of the village. It meets at least twice or thrice a year, approves the budget and reviews the panchayat's work.</p></div>
+      <div class="tier"><b>Gram panchayat</b><p class="small">The village council, headed by the sarpanch and elected by the voters.</p></div>
+      <div class="tier"><b>Panchayat samiti</b><p class="small">A group of gram panchayats, at the block or mandal level.</p></div>
+      <div class="tier"><b>Zilla parishad</b><p class="small">All the panchayat samitis of a district together.</p></div>
+    </div>
+    <div id="quiz"></div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">Demo for schools. Facts follow the NCERT Class 10 political science textbook. Shivpur and its people are made up. A subject expert has not reviewed this page yet.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="civics.js"></script>
+</body>
+</html>

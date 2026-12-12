@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soil and crop quest | Common Ground</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="history.css">
+<style>
+body.geo{background:#eef5e6}
+.geo .modes button.on{background:#3d6b2a}
+.geo .mapcard,.geo .story,.geo .panel{box-shadow:5px 5px 0 #3d6b2a}
+.samples,.regions{display:grid;gap:10px}
+.samples{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.regions{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.sample{border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff;cursor:pointer;font:inherit;text-align:left}
+.sample .dirt{display:block;height:34px;border-radius:9px;margin-bottom:6px;border:1px solid rgba(0,0,0,.2)}
+.sample.sel{box-shadow:0 0 0 4px var(--pencil)}
+.sample.placed{opacity:.35;cursor:default}
+.region{border:2px dashed #9bb68a;border-radius:16px;padding:12px 14px;background:#fbfdf8;cursor:pointer;font:inherit;text-align:left;min-height:120px}
+.region .em{font-size:1.6rem}
+.region.ok{border-style:solid;border-color:var(--mint);background:var(--mint-soft)}
+.region .got{margin-top:6px;font-weight:700}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px}
+.bin{border:2px solid var(--ink);border-radius:16px;padding:12px;background:#fff;min-height:150px}
+.bin h3{margin:0}
+.bin .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.crop{font:700 .95rem var(--text);border:2px solid var(--ink);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer}
+.crop.sel{background:var(--pencil)}
+.crop.right{background:var(--mint-soft);border-color:var(--mint)} .crop.wrong{background:var(--eraser-soft);border-color:var(--eraser)}
+</style>
+</head>
+<body class="his geo">
+<div class="demo-bar">Geography demo. Draft content based on the CBSE Class 10 chapters "Resources and Development" and "Agriculture". A subject expert has not reviewed it yet.</div>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html">common <b>/</b> ground <span class="small">for schools</span></a>
+  <nav class="main">
+    <a href="home.html">Student home</a>
+    <a href="learn.html">Maths</a>
+    <a href="lab.html">Science lab</a>
+    <a href="history.html">History</a>
+    <a href="geo.html" class="on">Geography</a>
+    <a href="civics.html">Civics</a>
+    <a href="school.html#teacher">Staff view</a>
+    <a href="index.html">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="kid-head his-head">
+    <div>
+      <div class="crumbs">Geography, Class 10: Resources and Development, Agriculture</div>
+      <h1>Soil and crop quest</h1>
+      <p class="lead">A farmer's year starts with two questions: what soil do I have, and when will the rain come? Solve both and you can plan a farm anywhere in India.</p>
+    </div>
+    <div class="modes" role="tablist" aria-label="Where are you learning">
+      <button id="mHome" class="on">At home</button>
+      <button id="mClass">In class</button>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Soil detective</h2>
+    <p>Tap a soil sample, read its clue, then tap the region of India where it is found. Each correct match shows the crops that grow there.</p>
+    <div class="samples" id="samples"></div>
+    <h3 style="margin-top:18px">Regions</h3>
+    <div class="regions" id="regions"></div>
+    <div id="soilOut"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Kharif, rabi or zaid?</h2>
+    <p>Crops follow the seasons. Tap a crop, then tap the season it is sown in.</p>
+    <div class="chips" id="cropPool" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+    <div class="bins" id="bins"></div>
+    <div class="btns"><button class="btn brand" id="checkCrops">Check my seasons</button><button class="btn outline" id="resetCrops">Start again</button></div>
+    <div id="cropOut"></div>
+  </section>
+
+  <section class="story panel" id="farm" aria-live="polite"></section>
+</main>
+<footer class="foot"><div class="wrap">Demo for schools. Facts follow the NCERT Class 10 geography textbook. The regions are shown as cards, not as a map. A subject expert has not reviewed this page yet.</div></footer>
+<div class="toast" id="toast"></div>
+<script src="geo.js"></script>
+</body>
+</html>

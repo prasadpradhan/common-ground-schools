@@ -16,6 +16,8 @@
     <a href="learn.html">Maths</a>
     <a href="lab.html" class="on">Science lab</a>
     <a href="history.html">History</a>
+    <a href="geo.html">Geography</a>
+    <a href="civics.html">Civics</a>
     <a href="school.html#teacher">Staff view</a>
     <a href="index.html">About</a>
   </nav>
@@ -30,6 +32,7 @@
     <div class="modes" role="tablist">
       <button id="mGuided" class="on" role="tab">Guided experiments</button>
       <button id="mExplore" role="tab">Free explore</button>
+      <button id="mBuild" role="tab">Build a molecule</button>
     </div>
   </div>
 
@@ -69,6 +72,10 @@
         <button class="tool" data-a="wait">⏳ Wait 15 min</button>
         <button class="tool" data-a="splint">🕯️ Burning splint</button>
         <button class="tool clear" data-a="clear">🧽 Wash beaker</button>
+      </div>
+      <div class="tools" id="buildTools" hidden>
+        <button class="tool" id="join" style="grid-column:1/-1;background:var(--pencil)">🔗 Join the atoms</button>
+        <button class="tool clear" id="clearAtoms">🧽 Clear the tray</button>
       </div>
       <div class="observe" id="observe" role="status" aria-live="polite"></div>
     </section>

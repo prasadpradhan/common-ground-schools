@@ -15,6 +15,8 @@
     <a href="learn.html">Maths</a>
     <a href="lab.html">Science lab</a>
     <a href="history.html">History</a>
+    <a href="geo.html">Geography</a>
+    <a href="civics.html">Civics</a>
     <a href="school.html#teacher">Staff view</a>
     <a href="index.html">About</a>
   </nav>
@@ -28,9 +30,13 @@
     <a class="subject" href="learn.html" style="background-image:linear-gradient(#e1e8fa 1px,transparent 1px),linear-gradient(90deg,#e1e8fa 1px,transparent 1px);background-size:18px 18px">
       <span class="big">📈</span><h2>Maths</h2><p>Move two lines on a graph and find where they meet. Pair of Linear Equations.</p><span class="meta">6 short steps</span></a>
     <a class="subject" href="lab.html" style="background:#e9f7f0">
-      <span class="big">⚗️</span><h2>Science lab</h2><p>Pick elements from the periodic table, mix them in a beaker and see what forms.</p><span class="meta">4 guided experiments and 19 reactions to discover</span></a>
+      <span class="big">⚗️</span><h2>Science lab</h2><p>Pick elements from the periodic table, mix them in a beaker and see what forms.</p><span class="meta">4 guided experiments, 19 reactions to discover, 27 molecules to build</span></a>
     <a class="subject" href="history.html" style="background:#fbf1d9">
       <span class="big">🧂</span><h2>History</h2><p>Walk the Dandi March with Gandhiji, decide what you would do, then order the freedom struggle.</p><span class="meta">5 stops and a timeline game</span></a>
+    <a class="subject" href="geo.html" style="background:#eef5e6">
+      <span class="big">🌾</span><h2>Geography</h2><p>Match soils to regions of India, sort crops into kharif, rabi and zaid, then plan three farms.</p><span class="meta">3 quests</span></a>
+    <a class="subject" href="civics.html" style="background:#f1eef8">
+      <span class="big">🏛️</span><h2>Civics</h2><p>Be the sarpanch of Shivpur. Hear five villagers, choose one project and explain your decision.</p><span class="meta">Role-play and a quiz</span></a>
   </div>
 
   <div class="card" style="margin-top:30px;max-width:760px">
@@ -43,7 +49,7 @@
 (function () {
   var h = new Date().getHours();
   document.getElementById('hello').textContent = (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', Aarav';
-  var all = [['lab-0', '🧂', 'Table salt'], ['lab-1', '✨', 'Magnesium ribbon'], ['lab-2', '🔩', 'Iron nail'], ['lab-3', '💥', 'Pop test'], ['history-dandi', '🚶', 'Dandi March'], ['history-timeline', '📜', 'Timeline'], ['maths-lesson', '📐', 'Linear equations']];
+  var all = [['lab-0', '🧂', 'Table salt'], ['lab-1', '✨', 'Magnesium ribbon'], ['lab-2', '🔩', 'Iron nail'], ['lab-3', '💥', 'Pop test'], ['history-dandi', '🚶', 'Dandi March'], ['history-timeline', '📜', 'Timeline'], ['geo-soils', '🟫', 'Soil detective'], ['geo-crops', '🌾', 'Crop calendar'], ['geo-farm', '🚜', 'Farm planner'], ['civics-sarpanch', '🏛️', 'Sarpanch'], ['civics-quiz', '🗳️', 'Local government quiz'], ['lab-H₂SO₄', '🧪', 'Sulphuric acid'], ['maths-lesson', '📐', 'Linear equations']];
   var got = {}; try { got = JSON.parse(localStorage.getItem('cg-stickers') || '{}'); var l = JSON.parse(localStorage.getItem('cg-demo-lesson') || '{}'); if (l.done && Object.keys(l.done).length >= 6) got['maths-lesson'] = 1; } catch (e) {}
   var n = all.filter(function (s) { return got[s[0]]; }).length;
   document.getElementById('stickers').innerHTML = '<span style="margin-right:6px">My stickers: ' + n + ' of ' + all.length + '</span>' + all.map(function (s) { return '<span class="sticker' + (got[s[0]] ? '' : ' off') + '" title="' + s[2] + (got[s[0]] ? '' : ' (not earned yet)') + '">' + s[1] + '</span>'; }).join('');

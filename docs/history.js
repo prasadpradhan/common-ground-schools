@@ -8,7 +8,7 @@
   var STOPS = [
     { name: 'Sabarmati Ashram', x: 250, y: 58, when: '12 March 1930, the first day',
       text: 'Gandhiji sets out from his ashram near Ahmedabad with 78 trusted volunteers. In January he wrote to Viceroy Irwin with eleven demands. The one that stirred everyone was the end of the salt tax. Irwin refused, so the march begins.',
-      q: 'Why did Gandhiji choose salt?', opts: ['Everyone, rich or poor, needs salt, yet the British taxed it and banned Indians from making it', 'Salt was India\'s biggest export to Britain', 'The march was only about making money from salt'], a: 0,
+      q: 'Why did Gandhiji choose salt?', opts: ['Salt was India\'s biggest export to Britain', 'Everyone, rich or poor, needs salt, yet the British taxed it and banned Indians from making it', 'The march was only about making money from salt'], a: 1,
       why: 'Salt touched every Indian home. A tax on something so basic showed the unfairness of British rule in a way everyone could understand.' },
     { name: 'Villages of Kheda', x: 282, y: 150, when: 'The first week',
       text: 'Crowds gather in every village. Gandhiji speaks about swaraj and asks people to join peacefully. The marchers walk about 10 miles a day in the March heat.',
@@ -16,15 +16,15 @@
       why: 'All three were real choices people made. A movement needs marchers, supporters and quiet sympathisers. Ask at home: what would your family have done?' },
     { name: 'Surat', x: 238, y: 360, when: 'Nearly three weeks in',
       text: 'Newspapers across India, and abroad, report the march every day. People who will never see Gandhiji follow each step.',
-      q: 'How did most people in India hear about the march in 1930?', opts: ['Newspapers and word of mouth', 'Television news', 'Messages on their phones'], a: 0,
+      q: 'How did most people in India hear about the march in 1930?', opts: ['Television news', 'Messages on their phones', 'Newspapers and word of mouth'], a: 2,
       why: 'There was no television in India in 1930. Newspapers, pamphlets and people talking spread the news from town to village.' },
     { name: 'Dandi', x: 186, y: 448, when: '6 April 1930, day 25',
       text: 'After 24 days and about 240 miles, the marchers reach the sea at Dandi. Gandhiji makes salt by boiling sea water. With that small act, he breaks the law in public.',
-      q: 'Which law did Gandhiji break at Dandi?', opts: ['The salt law', 'The law against travelling', 'A law about the sea coast'], a: 0,
+      q: 'Which law did Gandhiji break at Dandi?', opts: ['The law against travelling', 'The salt law', 'A law about the sea coast'], a: 1,
       why: 'Making salt was illegal for Indians. Breaking the law peacefully and openly was the start of the Civil Disobedience Movement.' },
     { name: 'All over India', x: 362, y: 500, when: 'April to May 1930',
       text: 'Thousands break the salt law in different parts of the country. People boycott foreign cloth and picket liquor shops, and peasants refuse to pay taxes. The British arrest leaders, including Gandhiji about a month later.',
-      q: 'What did people across India do after Dandi?', opts: ['Broke salt laws and boycotted foreign cloth', 'Asked the British to build more salt factories', 'Stopped all protests'], a: 0,
+      q: 'What did people across India do after Dandi?', opts: ['Asked the British to build more salt factories', 'Stopped all protests', 'Broke salt laws and boycotted foreign cloth'], a: 2,
       why: 'This was civil disobedience: refusing to obey unjust colonial laws, peacefully and in large numbers.' }
   ];
   var S = { at: 0, seen: [true], mode: 'home', tally: {}, picked: {} };
